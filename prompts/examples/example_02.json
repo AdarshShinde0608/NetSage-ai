@@ -1,0 +1,28 @@
+{
+  "case_id": "NET001",
+  "category": "IP",
+  "symptom": "PC1 cannot communicate with PC2 despite both being on same subnet",
+  "topology": "PC1(192.168.1.10)--SW1--PC2(192.168.1.10)",
+  "show_output": "Device IPs: PC1=192.168.1.10 PC2=192.168.1.10\nshow ip interface brief:\nFastEthernet0/0   192.168.1.1   YES manual  up   up",
+  "python_findings": ["DUPLICATE_IP: FAIL - Duplicate IP addresses detected: 192.168.1.10 used by: PC1, PC2"],
+  "ai_diagnosis": {
+    "root_cause": "Duplicate IP address - PC1 and PC2 both configured with 192.168.1.10",
+    "confidence": 0.97,
+    "osi_layer": "Layer 3",
+    "severity": "High",
+    "evidence": [
+      "Device IPs: PC1=192.168.1.10 PC2=192.168.1.10 - both devices share the same IP",
+      "ARP conflicts will cause intermittent/no communication between the two hosts"
+    ],
+    "python_findings": [
+      "DUPLICATE_IP: FAIL - 192.168.1.10 used by: PC1, PC2"
+    ],
+    "next_command": "show arp",
+    "fix_steps": [
+      "Change PC2 IP to an unused address in 192.168.1.0/24, e.g. 192.168.1.11",
+      "Verify with: show arp (confirm unique MAC-to-IP mappings)",
+      "ping 192.168.1.10 from PC2 to confirm no conflict"
+    ],
+    "reasoning_summary": "Both PC1 and PC2 are configured with 192.168.1.10. When two devices share an IP, ARP responses conflict causing packets to be delivered to the wrong host or dropped entirely. The Python rule engine confirmed the duplicate. The resolution is to assign a unique IP to one of the devices."
+  }
+}

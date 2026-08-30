@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EvidenceQuestion",
+  "type": "object",
+  "required": [
+    "has_sufficient_evidence",
+    "rationale",
+    "target_device",
+    "suggested_command",
+    "question_text"
+  ],
+  "properties": {
+    "has_sufficient_evidence": { "type": "boolean" },
+    "rationale": { "type": "string" },
+    "target_device": { "type": "string" },
+    "suggested_command": { "type": "string" },
+    "question_text": { "type": "string" }
+  }
+}

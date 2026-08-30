@@ -1,0 +1,36 @@
+{
+  "case_id": "NET010",
+  "device": "R1",
+  "category": "Routing",
+  "symptom": "PC cannot reach remote network 192.168.30.0/24",
+  "topology": "PC1(192.168.10.0/24)--R1--R2--SRV(192.168.30.0/24)",
+  "show_output": "show ip route:\nC   192.168.10.0/24 is directly connected, GigabitEthernet0/0\nC   10.0.0.0/30 is directly connected, GigabitEthernet0/1\n\nNo route to 192.168.30.0/24 present in routing table.",
+  "python_findings": [
+    {
+      "rule_id": "MISSING_ROUTE",
+      "category": "Routing",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "evidence": ["192.168.30.0/24 not present in routing table"],
+      "recommendation": "Review routing configuration"
+    }
+  ],
+  "ai_diagnosis": {
+    "root_cause": "Missing static route to 192.168.30.0/24 on R1",
+    "confidence": 0.94,
+    "osi_layer": "Layer 3",
+    "severity": "High",
+    "evidence": [
+      "show ip route routing table lacks any entry for destination subnet 192.168.30.0/24",
+      "Only directly connected networks 192.168.10.0/24 and 10.0.0.0/30 exist"
+    ],
+    "next_command": "show ip route",
+    "fix_steps": [
+      "ip route 192.168.30.0 255.255.255.0 10.0.0.2",
+      "do show ip route",
+      "ping 192.168.30.10"
+    ],
+    "reasoning_summary": "The routing table on R1 contains only directly connected subnets. When traffic is destined for 192.168.30.0/24, R1 drops the packets due to lack of a routing table entry or default route. The deterministic Python rule confirms MISSING_ROUTE. Adding a static route via next-hop 10.0.0.2 will restore end-to-end connectivity."
+  }
+}

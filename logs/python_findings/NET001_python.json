@@ -1,0 +1,30 @@
+{
+  "summary": {
+    "case_id": "NET001",
+    "total_rules_run": 1,
+    "failed": 0,
+    "passed": 1,
+    "overall_status": "PASS",
+    "highest_severity": "NONE",
+    "primary_finding": "No deterministic configuration issues detected.",
+    "primary_rule": null
+  },
+  "findings": [
+    {
+      "rule_id": "INTERFACE_CHECK",
+      "rule": "INTERFACE_CHECK",
+      "category": "Interface",
+      "status": "PASS",
+      "severity": "NONE",
+      "confidence": 1.0,
+      "evidence": [
+        "All parsed interfaces are operational (Status: up, Protocol: up)"
+      ],
+      "recommendation": "Interface states are normal.",
+      "finding": "All interfaces are up.",
+      "details": {
+        "all_interfaces": []
+      }
+    }
+  ]
+}

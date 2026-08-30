@@ -1,0 +1,29 @@
+{
+  "case_id": "NET010",
+  "category": "Routing",
+  "symptom": "PC cannot reach remote network 192.168.30.0/24",
+  "topology": "PC1(192.168.10.0/24)--R1--R2--SRV(192.168.30.0/24)",
+  "show_output": "show ip route:\nC   192.168.10.0/24 is directly connected, GigabitEthernet0/0\nC   10.0.0.0/30 is directly connected, GigabitEthernet0/1\n\nNo route to 192.168.30.0/24 present in routing table.",
+  "python_findings": ["ROUTE_CHECK: FAIL - No route to destination(s): 192.168.30.0/24"],
+  "ai_diagnosis": {
+    "root_cause": "Missing static route to 192.168.30.0/24 on R1",
+    "confidence": 0.92,
+    "osi_layer": "Layer 3",
+    "severity": "High",
+    "evidence": [
+      "show ip route does not contain 192.168.30.0/24",
+      "Only directly connected routes (C) exist: 192.168.10.0/24 and 10.0.0.0/30",
+      "PC can reach local gateway (Layer 3 local works)"
+    ],
+    "python_findings": [
+      "ROUTE_CHECK: FAIL - No route to destination(s): 192.168.30.0/24"
+    ],
+    "next_command": "show ip route",
+    "fix_steps": [
+      "ip route 192.168.30.0 255.255.255.0 10.0.0.2",
+      "show ip route (verify route appears)",
+      "ping 192.168.30.10 source 192.168.10.1 (verify reachability)"
+    ],
+    "reasoning_summary": "The routing table on R1 shows only two directly connected networks. Since 192.168.30.0/24 is not present and there is no default route, R1 has no path to the destination. The Python checker confirms the missing route. The fix is to add a static route pointing to R2 (10.0.0.2) as the next hop."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "summary": {
+    "case_id": "NET010",
+    "total_rules_run": 1,
+    "failed": 1,
+    "passed": 0,
+    "overall_status": "FAIL",
+    "highest_severity": "HIGH",
+    "primary_finding": "No route to destination(s): 192.168.30.0/24",
+    "primary_rule": "MISSING_ROUTE"
+  },
+  "findings": [
+    {
+      "rule_id": "MISSING_ROUTE",
+      "rule": "ROUTE_CHECK",
+      "category": "Routing",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "confidence": 1.0,
+      "evidence": [
+        "192.168.30.0/24 not present in routing table"
+      ],
+      "recommendation": "Add static route or verify dynamic routing protocol for destination(s) 192.168.30.0/24.",
+      "finding": "No route to destination(s): 192.168.30.0/24",
+      "details": {
+        "required_destinations": [
+          "192.168.30.0/24"
+        ],
+        "missing_routes": [
+          "192.168.30.0/24"
+        ],
+        "existing_routes": [
+          "192.168.10.0/24",
+          "10.0.0.0/30"
+        ]
+      }
+    }
+  ]
+}

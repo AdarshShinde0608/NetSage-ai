@@ -1,0 +1,24 @@
+{
+  "case_id": "NET099",
+  "device": "R1",
+  "category": "Unknown",
+  "symptom": "PC cannot reach web server",
+  "topology": "PC1 -> SW1 -> R1 -> Server1",
+  "show_output": "Hostname R1\nUptime is 2 hours",
+  "python_findings": [],
+  "ai_diagnosis": {
+    "root_cause": "Insufficient evidence to determine root cause",
+    "confidence": 0.25,
+    "osi_layer": "Layer 3",
+    "severity": "Low",
+    "evidence": [
+      "Show output only contains uptime and hostname, providing no interface, routing, or addressing state"
+    ],
+    "next_command": "show ip interface brief",
+    "fix_steps": [
+      "Run 'show ip interface brief' to check interface physical and protocol statuses",
+      "Run 'show ip route' to inspect routing table entries"
+    ],
+    "reasoning_summary": "The provided CLI evidence lacks critical network state information. According to evidence-grounding rules, without interface states, routing tables, or VLAN assignments, a definitive root cause cannot be established. Further diagnostic evidence collection is required."
+  }
+}
